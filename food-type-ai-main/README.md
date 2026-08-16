@@ -1,18 +1,21 @@
 # AI Food Image Classifier — Fresh/Whole vs Processed
 
-Compact Computer Vision project that classifies food images as **Fresh/Whole** or **Processed** using a fine-tuned **MobileNetV2** model and a live **FastAPI demo UI** for portfolio presentation.
+This compact Computer Vision and Machine Learning portfolio project demonstrates a complete end-to-end image classification workflow: image input → preprocessing → MobileNetV2 inference → classification → FastAPI → interactive web dashboard. It uses **PyTorch**, **transfer learning**, and a pretrained **MobileNetV2** model to classify food images as **Fresh/Whole** or **Processed** for a small demo application.
 
-**Author:** Sherzod (Leon) Khudaynazarov · Full Stack + AI · Seoul  
-**Stack:** Python · PyTorch · MobileNetV2 · Transfer Learning · FastAPI
+**Author:** Azamjon (Alex) Saydahbarov · Full Stack + AI · Seoul  
+**Stack:** Python · PyTorch · MobileNetV2 · Transfer Learning · FastAPI · Computer Vision
 
 ---
 
 ## Features
 
-- Binary image classification: `organic` vs `processed`
+- Food image upload and preprocessing for model inference
+- Fresh/Whole vs Processed binary image classification
+- Confidence/probability scores for each prediction
 - Transfer learning with MobileNetV2 (ImageNet pretrained)
 - Training metrics: loss curves, validation accuracy, confusion matrix
 - Live web UI: drag-and-drop upload, sample gallery, confidence meter, inference time
+- FastAPI inference endpoint and demo dashboard
 - Portfolio-ready slides (1920×1080 PNG) in `portfolio_slides/`
 
 ---
@@ -97,8 +100,9 @@ Other scripts:
 | Item | Value |
 |------|--------|
 | Backbone | MobileNetV2 |
-| Task | Binary classification |
-| Classes | `organic`, `processed` |
+| Task | Binary image classification |
+| Classes | `organic`, `processed` (historical internal class IDs) |
+| Public-facing labels | Fresh/Whole vs Processed |
 | Input size | 224×224 |
 | Framework | PyTorch + torchvision |
 | Loss | CrossEntropy |
@@ -106,6 +110,10 @@ Other scripts:
 | Augmentation | flip, color jitter, resize |
 | Normalization | ImageNet mean/std |
 | Device | CUDA if available, else CPU |
+
+This project is a small portfolio demo of a MobileNetV2-based binary image classifier. The model internally uses the historical class names `organic` and `processed`, but the public-facing interpretation for this project is **Fresh/Whole Food** vs **Processed Food** rather than organic certification or farming status.
+
+The model achieved 100% accuracy on the held-out validation split used in this project. Because the dataset and validation set are small, this result should not be interpreted as production-level generalization.
 
 Checkpoint format (`outputs_clean/organic_vs_processed_clean.pt`):
 
@@ -145,6 +153,8 @@ Example predict response:
 }
 ```
 
+The frontend sends an uploaded image to the FastAPI app, which loads the trained PyTorch MobileNetV2 model and returns the predicted class, confidence, and probability distribution. This is an AI / computer vision inference flow, not an OpenAI, Gemini, Claude, or LLM integration.
+
 ---
 
 ## Portfolio slides
@@ -182,6 +192,12 @@ python make_portfolio_slide_pack.py
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — system design
 - [docs/TRAINING.md](docs/TRAINING.md) — dataset & training notes
 - [docs/UI.md](docs/UI.md) — dashboard usage
+
+---
+
+## Limitations
+
+This project is a compact portfolio demonstration built on a small curated dataset and a small held-out validation set. The reported validation accuracy reflects performance on that limited split and should not be interpreted as production-level generalization. The dataset and class definition are intentionally simple and suitable for demonstrating core Computer Vision and ML workflow skills rather than building a large-scale deployed vision system.
 
 ---
 
