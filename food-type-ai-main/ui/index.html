@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Type AI — Organic vs Processed</title>
+  <style>
+    :root {
+      --bg: #070d1a;
+      --panel: #0f172a;
+      --panel2: #111827;
+      --line: #1e293b;
+      --text: #e5eefc;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --cyan: #22d3ee;
+      --green: #34d399;
+      --orange: #fb923c;
+      --card: #0b1220;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(1200px 600px at 80% -10%, #1e3a5f 0%, transparent 55%),
+                  radial-gradient(900px 500px at 10% 100%, #12203a 0%, transparent 50%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 40px;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .eyebrow {
+      color: var(--cyan);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 32px;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 560px;
+      line-height: 1.5;
+    }
+    .badges { display: flex; gap: 10px; flex-wrap: wrap; }
+    .badge {
+      border: 1px solid var(--line);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 18px;
+    }
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+      .top { flex-direction: column; align-items: flex-start; }
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(17,24,39,0.95), rgba(11,18,32,0.98));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .card-h {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-h h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .card-b { padding: 18px; }
+    .drop {
+      border: 1.5px dashed #334155;
+      border-radius: 16px;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      background:
+        linear-gradient(180deg, rgba(30,58,95,0.25), transparent),
+        #0a1220;
+      transition: border-color .2s, transform .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .drop:hover, .drop.drag { border-color: var(--cyan); transform: translateY(-1px); }
+    .drop img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .drop .hint {
+      position: relative; z-index: 1;
+      text-align: center;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .drop.has-img .hint { display: none; }
+    .hint strong { color: var(--text); display: block; margin-bottom: 6px; font-size: 16px; }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    button, .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+    }
+    button.secondary {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    button:disabled { opacity: 0.5; cursor: wait; }
+    .samples {
+      margin-top: 16px;
+    }
+    .samples h3 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .sample-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 700px) {
+      .sample-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    .sample {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #0a1220;
+      transition: border-color .2s, transform .15s;
+    }
+    .sample:hover { border-color: var(--blue); transform: translateY(-2px); }
+    .sample img { width: 100%; height: 78px; object-fit: cover; display: block; }
+    .sample span {
+      display: block;
+      padding: 7px 8px;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: capitalize;
+    }
+    .result-label {
+      font-size: 28px;
+      font-weight: 800;
+      margin: 4px 0 6px;
+    }
+    .result-label.organic { color: var(--green); }
+    .result-label.processed { color: var(--orange); }
+    .insight {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+      margin: 0 0 18px;
+    }
+    .meter-wrap { margin-bottom: 18px; }
+    .meter-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .meter {
+      height: 12px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+    .meter .o { background: linear-gradient(90deg, #059669, #34d399); height: 100%; }
+    .meter .p { background: linear-gradient(90deg, #ea580c, #fb923c); height: 100%; }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: rgba(2,6,23,0.45);
+    }
+    .stat .k { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .stat .v { margin-top: 6px; font-size: 20px; font-weight: 800; }
+    .ring-box {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      background: rgba(2,6,23,0.35);
+      margin-bottom: 16px;
+    }
+    .ring {
+      --p: 0;
+      width: 96px; height: 96px;
+      border-radius: 50%;
+      background: conic-gradient(var(--cyan) calc(var(--p) * 1%), #1e293b 0);
+      display: grid; place-items: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .ring::after {
+      content: "";
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: #0b1220;
+      position: absolute;
+    }
+    .ring span {
+      position: relative;
+      z-index: 1;
+      font-weight: 800;
+      font-size: 18px;
+    }
+    .workflow {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 980px) {
+      .workflow { grid-template-columns: 1fr 1fr; }
+    }
+    .step {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: rgba(15,23,42,0.7);
+    }
+    .step .n { color: var(--cyan); font-size: 12px; font-weight: 800; margin-bottom: 6px; }
+    .step .t { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .step .d { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .empty {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="top">
+      <div>
+        <p class="eyebrow">Computer Vision Demo</p>
+        <h1>AI-Powered Food Type Classification</h1>
+        <p class="sub">Upload a food image to classify it as Organic / Fresh or Processed / Fast-food using a fine-tuned MobileNetV2 model.</p>
+      </div>
+      <div class="badges">
+        <div class="badge"><span class="dot"></span> Live</div>
+        <div class="badge">MobileNetV2</div>
+        <div class="badge">PyTorch</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <div class="card-h">
+          <h2>Detection Workspace</h2>
+          <span style="color:var(--muted);font-size:12px">Image upload · real inference</span>
+        </div>
+        <div class="card-b">
+          <div class="drop" id="drop">
+            <div class="hint">
+              <strong>Drop food image here</strong>
+              or click to browse · JPG / PNG
+            </div>
+            <img id="preview" alt="" style="display:none" />
+          </div>
+          <input type="file" id="file" accept="image/*" hidden />
+          <div class="actions">
+            <button id="runBtn" disabled>Analyze Food Type</button>
+            <button class="secondary" id="clearBtn" type="button">Clear</button>
+          </div>
+          <div class="samples">
+            <h3>Try sample images</h3>
+            <div class="sample-row" id="samples"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="card-h">
+          <h2>Analysis Panel</h2>
+          <span style="color:var(--muted);font-size:12px">Confidence · insight</span>
+        </div>
+        <div class="card-b" id="panel">
+          <p class="empty">Upload or pick a sample image to see Organic vs Processed prediction, confidence score, and inference time.</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="workflow">
+      <div class="step"><div class="n">01</div><div class="t">Image Input</div><div class="d">Upload or sample photo</div></div>
+      <div class="step"><div class="n">02</div><div class="t">AI Classification</div><div class="d">MobileNetV2 + transfer learning</div></div>
+      <div class="step"><div class="n">03</div><div class="t">Softmax Scores</div><div class="d">Organic vs Processed probs</div></div>
+      <div class="step"><div class="n">04</div><div class="t">Insight Layer</div><div class="d">Human-readable result copy</div></div>
+      <div class="step"><div class="n">05</div><div class="t">Portfolio Demo</div><div class="d">Live UI for recruiters</div></div>
+    </div>
+
+    <div class="footer">
+      <span>Sherzod Khudaynazarov · Full Stack + AI · Seoul</span>
+      <span>Organic vs Processed Food Classification</span>
+    </div>
+  </div>
+
+  <script>
+    const drop = document.getElementById("drop");
+    const fileInput = document.getElementById("file");
+    const preview = document.getElementById("preview");
+    const runBtn = document.getElementById("runBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const panel = document.getElementById("panel");
+    const samplesEl = document.getElementById("samples");
+    let currentFile = null;
+
+    function setPreview(url) {
+      preview.src = url;
+      preview.style.display = "block";
+      drop.classList.add("has-img");
+      runBtn.disabled = false;
+    }
+
+    function clearAll() {
+      currentFile = null;
+      preview.removeAttribute("src");
+      preview.style.display = "none";
+      drop.classList.remove("has-img");
+      runBtn.disabled = true;
+      fileInput.value = "";
+      panel.innerHTML = `<p class="empty">Upload or pick a sample image to see Organic vs Processed prediction, confidence score, and inference time.</p>`;
+    }
+
+    function renderResult(data) {
+      const cls = data.label;
+      panel.innerHTML = `
+        <div class="ring-box">
+          <div class="ring" style="--p:${data.confidence}">
+            <span>${data.confidence}%</span>
+          </div>
+          <div>
+            <div style="color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em">Predicted class</div>
+            <div class="result-label ${cls}">${data.label_display}</div>
+            <p class="insight" style="margin:0">${data.insight}</p>
+          </div>
+        </div>
+        <div class="meter-wrap">
+          <div class="meter-top">
+            <span>Organic ${data.probs.organic}%</span>
+            <span>Processed ${data.probs.processed}%</span>
+          </div>
+          <div class="meter">
+            <div class="o" style="width:${data.probs.organic}%"></div>
+            <div class="p" style="width:${data.probs.processed}%"></div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="k">Inference</div><div class="v">${data.inference_ms} ms</div></div>
+          <div class="stat"><div class="k">Model</div><div class="v" style="font-size:16px">${data.model}</div></div>
+          <div class="stat"><div class="k">Device</div><div class="v" style="font-size:16px">${data.device}</div></div>
+          <div class="stat"><div class="k">Val Acc</div><div class="v">${data.val_acc ?? "—"}%</div></div>
+        </div>
+      `;
+    }
+
+    async function runPredict(file) {
+      runBtn.disabled = true;
+      runBtn.textContent = "Analyzing...";
+      const fd = new FormData();
+      fd.append("file", file, file.name || "food.jpg");
+      try {
+        const res = await fetch("/api/predict", { method: "POST", body: fd });
+        const data = await res.json();
+        renderResult(data);
+      } catch (e) {
+        panel.innerHTML = `<p class="empty">Prediction failed. Is the model file available?</p>`;
+      } finally {
+        runBtn.disabled = false;
+        runBtn.textContent = "Analyze Food Type";
+      }
+    }
+
+    drop.addEventListener("click", () => fileInput.click());
+    drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("drag"); });
+    drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
+    drop.addEventListener("drop", (e) => {
+      e.preventDefault();
+      drop.classList.remove("drag");
+      const f = e.dataTransfer.files[0];
+      if (!f) return;
+      currentFile = f;
+      setPreview(URL.createObjectURL(f));
+    });
+    fileInput.addEventListener("change", () => {
+      const f = fileInput.files[0];
+      if (!f) return;
+      currentFile = f;
+      setPreview(URL.createObjectURL(f));
+    });
+    runBtn.addEventListener("click", () => { if (currentFile) runPredict(currentFile); });
+    clearBtn.addEventListener("click", clearAll);
+
+    async function loadSamples() {
+      const list = await fetch("/api/samples").then(r => r.json());
+      samplesEl.innerHTML = "";
+      list.slice(0, 8).forEach((s) => {
+        const el = document.createElement("div");
+        el.className = "sample";
+        el.innerHTML = `<img src="${s.url}" alt="${s.label}" /><span>${s.label}</span>`;
+        el.addEventListener("click", async () => {
+          const blob = await fetch(s.url).then(r => r.blob());
+          currentFile = new File([blob], s.id, { type: blob.type || "image/jpeg" });
+          setPreview(s.url);
+          runPredict(currentFile);
+        });
+        samplesEl.appendChild(el);
+      });
+    }
+    loadSamples();
+  </script>
+</body>
+</html>

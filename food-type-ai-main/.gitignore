@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
+
+# Large / noisy download caches (not needed to run demo)
+raw_downloads/
+food101_data/
+dataset/
+outputs/
+screenshots/
+
+# Keep cleaned dataset + trained model + clean screenshots in repo
+# dataset_clean/
+# outputs_clean/
+# screenshots_clean/
