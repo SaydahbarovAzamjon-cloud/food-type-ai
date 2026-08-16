@@ -36,7 +36,7 @@ Outputs:
 | `01_training_curves.png` | Train/val loss + val accuracy |
 | `02_confusion_matrix.png` | Class-level errors |
 | `03_prediction_grid.png` | True / Pred / confidence tiles |
-| `04_portfolio_demo.png` | Side-by-side organic vs processed |
+| `04_portfolio_demo.png` | Side-by-side fresh/whole vs processed |
 | `05_dataset_preview.png` | Sample montage |
 
 ## Important caveats

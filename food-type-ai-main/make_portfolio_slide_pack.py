@@ -82,7 +82,7 @@ def save(img, name):
 img, d = slide()
 for i, (t, fnt, col, y) in enumerate([
     ("COMPUTER VISION PROJECT", font(26, True), GRAY, 230),
-    ("Organic vs Processed", font(64, True), BLUE, 310),
+    ("AI Food Image Classifier", font(64, True), BLUE, 310),
     ("Food Classification", font(64, True), BLUE, 390),
 ]):
     tw = d.textlength(t, font=fnt)
@@ -98,7 +98,7 @@ save(img, "01_cover.png")
 img, d = slide()
 title(d, "PROJECT INTRODUCTION")
 d.text((90, 130), "Overview", fill=GRAY, font=font(22, True))
-wrap(d, (90, 175), "This Computer Vision project classifies food images into Organic / Fresh or Processed / Fast-food. It includes training metrics, inference demos, and a live dark dashboard UI for portfolio presentation.", DARK, font(23), width=95)
+wrap(d, (90, 175), "This Computer Vision project classifies food images into Fresh/Whole or Processed. It includes training metrics, inference demos, and a live dark dashboard UI for portfolio presentation.", DARK, font(23), width=95)
 cards = [
     ("Problem", "Food images vary widely. Separating fresh produce from processed content supports nutrition apps and menu intelligence."),
     ("Approach", "Fine-tune MobileNetV2 with transfer learning, evaluate with accuracy and confusion matrix, then ship a FastAPI demo UI."),
@@ -119,7 +119,7 @@ wrap(d, (90, 130), "The system does not compare two photos pixel-by-pixel. It cl
 steps = [
     ("01", "Label", "Images labeled as Organic (fresh produce, salads) or Processed (burgers, fries, pizza, snacks)."),
     ("02", "Train", "MobileNetV2 learns color, texture, and packaging cues, then maps them to class probabilities."),
-    ("03", "Predict + UI", "Inference returns Organic vs Processed with confidence, shown in a live dashboard for demos."),
+    ("03", "Predict + UI", "Inference returns Fresh/Whole vs Processed with confidence, shown in a live dashboard for demos."),
 ]
 for i, (n, t, b) in enumerate(steps):
     y = 250 + i * 210
@@ -183,7 +183,7 @@ save(img, "07_inference.png")
 # 08 DEMO
 img, d = slide()
 title(d, "PORTFOLIO DEMO")
-wrap(d, (90, 125), "Side-by-side comparison: Organic Food vs Processed Food, each with a confidence score — designed for quick recruiter scanning.", DARK, font(20), width=110, gap=6)
+wrap(d, (90, 125), "Side-by-side comparison: Fresh/Whole Food vs Processed Food, each with a confidence score — designed for quick recruiter scanning.", DARK, font(20), width=110, gap=6)
 paste(img, fit(SHOTS / "04_portfolio_demo.png", 1600, 720), (160, 220, 1600, 720))
 footer(d, "DEMO", "ORGANIC VS PROCESSED", "RESULTS")
 save(img, "08_demo.png")
@@ -204,8 +204,8 @@ else:
 
 # 10 LIVE UI framed slides
 for idx, (src_name, out_name, heading, blurb) in enumerate([
-    ("13_ui_prediction_organic.png", "10_live_ui_organic.png", "LIVE UI — ORGANIC RESULT", "Real dashboard inference: the model classifies the uploaded sample as Organic Food with a confidence score, inference time, and class probability bar."),
-    ("14_ui_prediction_processed.png", "11_live_ui_processed.png", "LIVE UI — PROCESSED RESULT", "Same product UI on a processed/fast-food sample: prediction, confidence meter, device info, and workflow strip for portfolio storytelling."),
+    ("13_ui_prediction_organic.png", "10_live_ui_organic.png", "LIVE UI — FRESH/WHOLE RESULT", "Real dashboard inference: the model classifies the uploaded sample as Fresh/Whole Food with a confidence score, inference time, and class probability bar."),
+    ("14_ui_prediction_processed.png", "11_live_ui_processed.png", "LIVE UI — PROCESSED RESULT", "Same product UI on a processed sample: prediction, confidence meter, device info, and workflow strip for portfolio storytelling."),
 ], start=10):
     img, d = slide()
     title(d, heading)
@@ -249,7 +249,7 @@ save(img, "12_tech_takeaways.png")
 img, d = slide()
 for t, fnt, col, y in [
     ("COMPUTER VISION", font(26, True), GRAY, 260),
-    ("Organic vs Processed", font(56, True), BLUE, 340),
+    ("Fresh/Whole vs Processed", font(56, True), BLUE, 340),
     ("Food Classification", font(56, True), BLUE, 415),
 ]:
     tw = d.textlength(t, font=fnt)

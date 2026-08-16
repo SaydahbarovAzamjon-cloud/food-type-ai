@@ -1,5 +1,5 @@
 """
-Organic vs Processed Food classifier
+Fresh/Whole vs Processed Food classifier
 - Downloads image datasets
 - Fine-tunes MobileNetV2
 - Saves portfolio-ready screenshots
@@ -261,7 +261,7 @@ def evaluate_and_screenshots(model, history, val_items, device):
     epochs = range(1, len(history["train_loss"]) + 1)
     ax[0].plot(epochs, history["train_loss"], color="#1E4FD6", marker="o", label="Train loss")
     ax[0].plot(epochs, history["val_loss"], color="#E67E22", marker="o", label="Val loss")
-    ax[0].set_title("Organic vs Processed — Loss", fontsize=13, color="#0F1B33")
+    ax[0].set_title("Fresh/Whole vs Processed — Loss", fontsize=13, color="#0F1B33")
     ax[0].set_xlabel("Epoch")
     ax[0].legend()
     ax[0].grid(alpha=0.25)
@@ -304,7 +304,7 @@ def evaluate_and_screenshots(model, history, val_items, device):
     ax.set_yticks([0, 1], CLASSES)
     ax.set_xlabel("Predicted")
     ax.set_ylabel("Actual")
-    ax.set_title("Confusion Matrix — Organic vs Processed", color="#0F1B33")
+    ax.set_title("Confusion Matrix — Fresh/Whole vs Processed", color="#0F1B33")
     for i in range(cm.shape[0]):
         for j in range(cm.shape[1]):
             ax.text(j, i, str(cm[i, j]), ha="center", va="center", fontsize=16, color="#0F1B33")
@@ -333,7 +333,7 @@ def evaluate_and_screenshots(model, history, val_items, device):
             fontsize=10,
             color=color,
         )
-    fig.suptitle("Inference Samples — Organic vs Processed Food", fontsize=15, color="#0F1B33", y=0.995)
+    fig.suptitle("Inference Samples — Fresh/Whole vs Processed Food", fontsize=15, color="#0F1B33", y=0.995)
     fig.tight_layout()
     fig.savefig(SHOTS / "03_prediction_grid.png", dpi=160)
     plt.close(fig)
@@ -378,7 +378,7 @@ def evaluate_and_screenshots(model, history, val_items, device):
                 ax.imshow(Image.open(files[col]).convert("RGB"))
             if col == 0:
                 ax.set_ylabel(label.upper(), fontsize=12, color="#1E4FD6", fontweight="bold")
-    fig.suptitle("Dataset Preview — Organic vs Processed", fontsize=15, color="#0F1B33")
+    fig.suptitle("Dataset Preview — Fresh/Whole vs Processed", fontsize=15, color="#0F1B33")
     fig.tight_layout()
     fig.savefig(SHOTS / "05_dataset_preview.png", dpi=160)
     plt.close(fig)

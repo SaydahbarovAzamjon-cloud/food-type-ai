@@ -53,8 +53,8 @@ LINE = (30, 41, 59)
 
 d.text((48, 48), "Food Type AI", fill=BLUE, font=font(42, True))
 intro = (
-    "An end-to-end computer vision demo that classifies food images as Organic / Fresh "
-    "or Processed / Fast-food. Built for portfolio storytelling with a live dark dashboard UI."
+    "An end-to-end computer vision demo that classifies food images as Fresh/Whole or "
+    "Processed. Built for portfolio storytelling with a live dark dashboard UI."
 )
 wrap_draw(d, (48, 120), intro, DARK, font(18), width=42, gap=7)
 
@@ -62,7 +62,7 @@ d.text((48, 280), "Model Architecture", fill=BLUE, font=font(22, True))
 arch = [
     "• MobileNetV2 — primary lightweight CNN",
     "• Transfer learning with ImageNet weights",
-    "• Binary softmax: Organic vs Processed",
+    "• Binary softmax: Fresh/Whole vs Processed",
     "• Confidence score for every prediction",
     "• CUDA / CPU inference support",
 ]
@@ -115,7 +115,7 @@ d.rounded_rectangle([1560, 130, 1880, 560], radius=16, fill=(15, 23, 42), outlin
 d.text((1585, 155), "Prediction Summary", fill=CYAN, font=font(16, True))
 d.ellipse([1620, 220, 1760, 360], outline=CYAN, width=10)
 d.text((1655, 270), "89%", fill=(255, 255, 255), font=font(28, True))
-d.text((1585, 390), "Organic Food", fill=GREEN, font=font(20, True))
+d.text((1585, 390), "Fresh/Whole Food", fill=GREEN, font=font(20, True))
 d.text((1585, 425), "confidence high", fill=MUTED, font=font(14))
 d.text((1585, 470), "Processed alternative", fill=ORANGE, font=font(14, True))
 d.text((1585, 500), "shown in side-by-side demo", fill=MUTED, font=font(13))
@@ -151,7 +151,7 @@ for i, tech in enumerate(["Python", "PyTorch", "MobileNetV2", "FastAPI"]):
     d.text((x + 20, 862), tech, fill=(255, 255, 255), font=font(14, True))
 
 d.text((820, 960), "Sherzod Khudaynazarov  ·  Full Stack + AI  ·  Seoul", fill=MUTED, font=font(14))
-d.text((48, 1000), "Portfolio Showcase  ·  Organic vs Processed", fill=BLUE, font=font(14, True))
+d.text((48, 1000), "Portfolio Showcase  ·  Fresh/Whole vs Processed", fill=BLUE, font=font(14, True))
 
 out = OUT / "11_food_type_ai_ui_showcase.png"
 img.save(out, "PNG", optimize=True)

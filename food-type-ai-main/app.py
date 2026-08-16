@@ -1,4 +1,4 @@
-"""Organic vs Processed — portfolio dark dashboard UI."""
+"""AI Food Image Classifier — Fresh/Whole vs Processed portfolio dashboard UI."""
 
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ TF = transforms.Compose(
     ]
 )
 
-app = FastAPI(title="Organic vs Processed Food AI")
+app = FastAPI(title="AI Food Image Classifier — Fresh/Whole vs Processed")
 _model = None
 _classes = CLASSES
 _val_acc = None
@@ -64,7 +64,7 @@ def predict_image(img: Image.Image) -> dict:
     conf = float(probs[idx].item())
     return {
         "label": label,
-        "label_display": "Organic Food" if label == "organic" else "Processed Food",
+        "label_display": "Fresh/Whole Food" if label == "organic" else "Processed Food",
         "confidence": round(conf * 100, 1),
         "probs": {
             "organic": round(float(probs[0].item()) * 100, 1),
@@ -75,9 +75,9 @@ def predict_image(img: Image.Image) -> dict:
         "device": str(DEVICE),
         "val_acc": round(float(_val_acc) * 100, 1) if _val_acc is not None else None,
         "insight": (
-            "Looks like fresh / whole food - fruits, vegetables, or lightly prepared meals."
+            "Looks like fresh / whole food — fruits, vegetables, or lightly prepared meals."
             if label == "organic"
-            else "Looks like processed / fast-food style - packaged or heavily prepared items."
+            else "Looks like processed food — packaged or heavily prepared items."
         ),
     }
 

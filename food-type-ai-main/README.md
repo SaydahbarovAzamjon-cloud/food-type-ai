@@ -1,9 +1,9 @@
-# Food Type AI — Organic vs Processed
+# AI Food Image Classifier — Fresh/Whole vs Processed
 
-Computer Vision project that classifies food images as **Organic / Fresh** or **Processed / Fast-food** using a fine-tuned **MobileNetV2** model, plus a live **FastAPI dark dashboard** for portfolio demos.
+Compact Computer Vision project that classifies food images as **Fresh/Whole** or **Processed** using a fine-tuned **MobileNetV2** model and a live **FastAPI demo UI** for portfolio presentation.
 
 **Author:** Sherzod (Leon) Khudaynazarov · Full Stack + AI · Seoul  
-**Stack:** Python · PyTorch · MobileNetV2 · FastAPI · CUDA
+**Stack:** Python · PyTorch · MobileNetV2 · Transfer Learning · FastAPI
 
 ---
 
@@ -31,7 +31,7 @@ Open: [http://127.0.0.1:7860](http://127.0.0.1:7860)
 
 Upload any food photo, or click a sample image. The model returns:
 
-- predicted class (Organic Food / Processed Food)
+- predicted class (Fresh/Whole Food / Processed Food)
 - confidence %
 - class probability bar
 - inference time (ms)
@@ -134,7 +134,7 @@ Example predict response:
 ```json
 {
   "label": "organic",
-  "label_display": "Organic Food",
+  "label_display": "Fresh/Whole Food",
   "confidence": 98.5,
   "probs": { "organic": 98.5, "processed": 1.5 },
   "inference_ms": 27.3,

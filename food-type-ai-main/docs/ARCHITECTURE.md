@@ -12,7 +12,7 @@ Image Input (upload / sample)
   MobileNetV2 (fine-tuned head, 2 classes)
         │
         ▼
-  Softmax → Organic / Processed + confidence
+  Softmax → Fresh/Whole / Processed + confidence
         │
         ▼
   FastAPI JSON → Dark Dashboard UI

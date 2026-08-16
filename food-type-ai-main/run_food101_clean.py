@@ -1,5 +1,5 @@
 """
-Clean Organic vs Processed classifier using Food-101 subsets.
+Clean Fresh/Whole vs Processed classifier using Food-101 subsets.
 Organic ≈ fresh produce / minimally prepared
 Processed ≈ heavily prepared / packaged-style dishes
 """
@@ -251,7 +251,7 @@ def main():
     ep = range(1, len(history["train_loss"]) + 1)
     ax[0].plot(ep, history["train_loss"], "o-", color="#1E4FD6", label="Train")
     ax[0].plot(ep, history["val_loss"], "o-", color="#E67E22", label="Val")
-    ax[0].set_title("Loss — Organic vs Processed (Food-101)")
+    ax[0].set_title("Loss — Fresh/Whole vs Processed (Food-101)")
     ax[0].legend()
     ax[0].grid(alpha=0.25)
     ax[1].plot(ep, [a * 100 for a in history["val_acc"]], "o-", color="#16A085")
@@ -323,7 +323,7 @@ def main():
         ax.imshow(img)
         color = "#16A085" if t == p else "#C0392B"
         ax.set_title(f"{fine}\nTrue: {t} | Pred: {p} ({c*100:.1f}%)", fontsize=9, color=color)
-    fig.suptitle("Inference Samples — Organic vs Processed Food", fontsize=15, color="#0F1B33")
+    fig.suptitle("Inference Samples — Fresh/Whole vs Processed Food", fontsize=15, color="#0F1B33")
     fig.tight_layout()
     fig.savefig(SHOTS / "03_prediction_grid.png", dpi=170)
     plt.close(fig)

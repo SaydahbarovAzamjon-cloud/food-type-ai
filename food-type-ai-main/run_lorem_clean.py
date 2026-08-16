@@ -1,4 +1,4 @@
-"""Organic vs Processed using LoremFlickr food-tagged images + MobileNetV2."""
+"""Fresh/Whole vs Processed using LoremFlickr food-tagged images + MobileNetV2."""
 
 from __future__ import annotations
 
@@ -191,7 +191,7 @@ def main():
     ep = range(1, len(history["train_loss"]) + 1)
     ax[0].plot(ep, history["train_loss"], "o-", color="#1E4FD6", label="Train")
     ax[0].plot(ep, history["val_loss"], "o-", color="#E67E22", label="Val")
-    ax[0].set_title("Loss — Organic vs Processed")
+    ax[0].set_title("Loss — Fresh/Whole vs Processed")
     ax[0].legend()
     ax[0].grid(alpha=0.25)
     ax[1].plot(ep, [a * 100 for a in history["val_acc"]], "o-", color="#16A085")
@@ -249,7 +249,7 @@ def main():
         img, t, p, c = picks[i]
         ax.imshow(img)
         ax.set_title(f"True: {t}\nPred: {p} ({c*100:.1f}%)", fontsize=10, color="#16A085")
-    fig.suptitle("Inference Samples — Organic vs Processed Food", fontsize=15)
+    fig.suptitle("Inference Samples — Fresh/Whole vs Processed Food", fontsize=15)
     fig.tight_layout()
     fig.savefig(SHOTS / "03_prediction_grid.png", dpi=170)
     plt.close(fig)
@@ -276,7 +276,7 @@ def main():
                 ax.imshow(chosen[col][0])
             if col == 0:
                 ax.set_ylabel(label.upper(), fontsize=11, color="#1E4FD6", fontweight="bold")
-    fig.suptitle("Dataset Preview — Organic vs Processed", fontsize=15)
+    fig.suptitle("Dataset Preview — Fresh/Whole vs Processed", fontsize=15)
     fig.tight_layout()
     fig.savefig(SHOTS / "05_dataset_preview.png", dpi=170)
     plt.close(fig)

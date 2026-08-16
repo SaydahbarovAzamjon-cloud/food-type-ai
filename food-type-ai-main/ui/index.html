@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Food Type AI — Organic vs Processed</title>
+  <title>AI Food Image Classifier — Fresh/Whole vs Processed</title>
   <style>
     :root {
       --bg: #070d1a;
@@ -310,8 +310,8 @@
     <div class="top">
       <div>
         <p class="eyebrow">Computer Vision Demo</p>
-        <h1>AI-Powered Food Type Classification</h1>
-        <p class="sub">Upload a food image to classify it as Organic / Fresh or Processed / Fast-food using a fine-tuned MobileNetV2 model.</p>
+        <h1>AI Food Image Classifier — Fresh/Whole vs Processed</h1>
+        <p class="sub">Upload a food image to classify it as Fresh/Whole or Processed using a fine-tuned MobileNetV2 model.</p>
       </div>
       <div class="badges">
         <div class="badge"><span class="dot"></span> Live</div>
@@ -352,7 +352,7 @@
           <span style="color:var(--muted);font-size:12px">Confidence · insight</span>
         </div>
         <div class="card-b" id="panel">
-          <p class="empty">Upload or pick a sample image to see Organic vs Processed prediction, confidence score, and inference time.</p>
+          <p class="empty">Upload or pick a sample image to see a Fresh/Whole vs Processed prediction, confidence score, and inference time.</p>
         </div>
       </aside>
     </div>
@@ -360,14 +360,14 @@
     <div class="workflow">
       <div class="step"><div class="n">01</div><div class="t">Image Input</div><div class="d">Upload or sample photo</div></div>
       <div class="step"><div class="n">02</div><div class="t">AI Classification</div><div class="d">MobileNetV2 + transfer learning</div></div>
-      <div class="step"><div class="n">03</div><div class="t">Softmax Scores</div><div class="d">Organic vs Processed probs</div></div>
+      <div class="step"><div class="n">03</div><div class="t">Softmax Scores</div><div class="d">Fresh/Whole vs Processed probabilities</div></div>
       <div class="step"><div class="n">04</div><div class="t">Insight Layer</div><div class="d">Human-readable result copy</div></div>
       <div class="step"><div class="n">05</div><div class="t">Portfolio Demo</div><div class="d">Live UI for recruiters</div></div>
     </div>
 
     <div class="footer">
       <span>Sherzod Khudaynazarov · Full Stack + AI · Seoul</span>
-      <span>Organic vs Processed Food Classification</span>
+      <span>Fresh/Whole vs Processed Food Classification</span>
     </div>
   </div>
 
@@ -395,7 +395,7 @@
       drop.classList.remove("has-img");
       runBtn.disabled = true;
       fileInput.value = "";
-      panel.innerHTML = `<p class="empty">Upload or pick a sample image to see Organic vs Processed prediction, confidence score, and inference time.</p>`;
+      panel.innerHTML = `<p class="empty">Upload or pick a sample image to see a Fresh/Whole vs Processed prediction, confidence score, and inference time.</p>`;
     }
 
     function renderResult(data) {
@@ -413,7 +413,7 @@
         </div>
         <div class="meter-wrap">
           <div class="meter-top">
-            <span>Organic ${data.probs.organic}%</span>
+            <span>Fresh/Whole ${data.probs.organic}%</span>
             <span>Processed ${data.probs.processed}%</span>
           </div>
           <div class="meter">
