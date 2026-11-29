@@ -2,7 +2,7 @@
 
 Computer Vision project that classifies food images as **Organic / Fresh** or **Processed / Fast-food** using a fine-tuned **MobileNetV2** model, plus a live **FastAPI dark dashboard** for portfolio demos.
 
-**Author:** Sherzod (Leon) Khudaynazarov · Full Stack + AI · Seoul  
+**Author:** Azamjon Saydahbarov · Full Stack + AI · Seoul  
 **Stack:** Python · PyTorch · MobileNetV2 · FastAPI · CUDA
 
 ---

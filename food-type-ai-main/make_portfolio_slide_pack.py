@@ -91,7 +91,7 @@ wrap(d, (320, 520), "A MobileNetV2 image classifier with a live portfolio dashbo
 tech = "PyTorch  ·  MobileNetV2  ·  FastAPI UI  ·  Transfer Learning"
 tw = d.textlength(tech, font=font(22, True))
 d.text(((W - tw) / 2, 660), tech, fill=GRAY, font=font(22, True))
-footer(d, "SHERZOD KHUDAYNAZAROV", "FULL STACK + AI", "SEOUL")
+footer(d, "AZAMJON SAYDAHBAROV", "FULL STACK + AI", "SEOUL")
 save(img, "01_cover.png")
 
 # 02 INTRO
@@ -257,7 +257,7 @@ for t, fnt, col, y in [
 line = "From labeled datasets to a live FastAPI dashboard — a practical CV pipeline for portfolio storytelling."
 tw = d.textlength(line, font=font(20))
 d.text(((W - tw) / 2, 540), line, fill=DARK, font=font(20))
-name = "Sherzod Khudaynazarov  ·  Full Stack Developer  ·  Seoul"
+name = "Azamjon Saydahbarov  ·  Full Stack Developer  ·  Seoul"
 tw = d.textlength(name, font=font(22, True))
 d.text(((W - tw) / 2, 630), name, fill=BLUE, font=font(22, True))
 footer(d, "THANK YOU", "QUESTIONS WELCOME", "CONTACT")

@@ -150,7 +150,7 @@ for i, tech in enumerate(["Python", "PyTorch", "MobileNetV2", "FastAPI"]):
     d.rounded_rectangle([x, 850, x + 140, 900], radius=10, fill=(17, 24, 39), outline=LINE, width=1)
     d.text((x + 20, 862), tech, fill=(255, 255, 255), font=font(14, True))
 
-d.text((820, 960), "Sherzod Khudaynazarov  ·  Full Stack + AI  ·  Seoul", fill=MUTED, font=font(14))
+d.text((820, 960), "Azamjon Saydahbarov  ·  Full Stack + AI  ·  Seoul", fill=MUTED, font=font(14))
 d.text((48, 1000), "Portfolio Showcase  ·  Organic vs Processed", fill=BLUE, font=font(14, True))
 
 out = OUT / "11_food_type_ai_ui_showcase.png"
